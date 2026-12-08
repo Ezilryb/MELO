@@ -1,0 +1,122 @@
+[
+ {
+  "symbol": "FIXTURE_SANS_SIGNAL",
+  "market": "crypto",
+  "verdict": "SYNTHETIQUE",
+  "synthetic": true,
+  "package_version": "0.3.0",
+  "identification": {
+   "data_hash": "d19a01c7226930aa",
+   "start": "2008-01-02 00:00:00+00:00",
+   "end": "2021-12-31 00:00:00+00:00",
+   "n_bars": 5113,
+   "years": 13.995893223819301,
+   "periods_per_year": 365
+  },
+  "provenance": {
+   "source": "fichier SYNTHÉTIQUE fabriqué par examples/exemple_030.py",
+   "license_note": "aucune restriction : données synthétiques",
+   "collected_at_utc": "2026-11-14T07:26:58+00:00",
+   "format": "binance_klines",
+   "raw_file": "FIXTURE_SYNTHETIC_FIXTURE_SANS_SIGNAL.csv",
+   "raw_sha256": "869d032da195332729d695b1a5b2bc53fb328d8e496b913a22b7f84dbc0b768e",
+   "raw_rows": 5113,
+   "parser_notes": [
+    "analyseur « binance_klines » v1",
+    "format Binance klines ; horodatage = ouverture de la barre, unité détectée : ms ; barre quotidienne = 00:00 → 24:00 UTC"
+   ],
+   "adjustment_note": "",
+   "reproduce": "python -m mmlab data-verify --store exemple_sortie_030/donnees --symbol FIXTURE_SANS_SIGNAL"
+  },
+  "coverage": {
+   "expected_bars_calendar": 5113,
+   "share_of_expected": 1.0,
+   "missing_values": {
+    "open": 0.0,
+    "high": 0.0,
+    "low": 0.0,
+    "close": 0.0,
+    "volume": 0.0
+   },
+   "zero_volume_share": 0.0,
+   "stale_runs_5plus": 0,
+   "columns": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+   ]
+  },
+  "quality": {
+   "symbol": "FIXTURE_SANS_SIGNAL",
+   "market": "crypto",
+   "n_rows": 5113,
+   "start": "2008-01-02",
+   "end": "2021-12-31",
+   "ok": true,
+   "issues": []
+  },
+  "cleaning_actions": [],
+  "extremes": [
+   {
+    "date": "2019-02-17",
+    "log_return": -0.3973933386179387
+   },
+   {
+    "date": "2018-08-02",
+    "log_return": -0.26639784267822453
+   },
+   {
+    "date": "2021-11-29",
+    "log_return": -0.2523607019690539
+   },
+   {
+    "date": "2008-06-20",
+    "log_return": -0.2393587946994291
+   },
+   {
+    "date": "2018-07-22",
+    "log_return": -0.2383127338252793
+   }
+  ],
+  "availability": {
+   "rule": "barre de 24 h UTC : connue au minuit suivant + 5 min",
+   "session_close_utc": null,
+   "latency": "5min",
+   "note": "une barre n'est utilisée qu'à partir de cet instant (voir `as_of_dataset`)"
+  },
+  "costs": {
+   "assumptions": {
+    "commission (bps/côté)": 5.0,
+    "demi-spread (bps/côté)": 1.0,
+    "glissement (bps/côté)": 2.0,
+    "funding": "payé selon la colonne funding des données"
+   },
+   "not_covered": [
+    "impact de marché (le prix ne réagit pas à nos ordres)",
+    "carnet d'ordres et microstructure intrajournalière (barres quotidiennes uniquement)",
+    "capacité : seulement estimée si le volume est fourni (voir `capacity_estimate`)",
+    "refus d'ordres, indisponibilité de l'emprunt de titres, interruptions de plateforme",
+    "fiscalité et frais de change du compte"
+   ]
+  },
+  "survivorship": null,
+  "sufficiency": {
+   "bars_needed_by_protocol": 2210,
+   "bars_available": 5113,
+   "protocol_feasible": true,
+   "final_test_bars": 500,
+   "mde_sharpe_best_case": 2.131042913207917,
+   "reading": "avec un test final de 500 barres, un Sharpe annualisé inférieur à ≈ 2.13 ne peut pas être distingué du hasard (au mieux, observations indépendantes ; la valeur réelle est plus élevée)"
+  },
+  "blocking": [],
+  "reserves": [
+   "univers non fourni : le biais de survie ne peut pas être évalué",
+   "coûts = hypothèses de démonstration (voir ci-dessous) : à calibrer sur le courtier ou la plateforme réellement visés"
+  ],
+  "notes": [
+   "jeu de données SYNTHÉTIQUE : il ne prouve rien sur les marchés réels"
+  ]
+ }
+]

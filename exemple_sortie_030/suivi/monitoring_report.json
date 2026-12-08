@@ -1,0 +1,169 @@
+{
+ "board": {
+  "key": "crypto:X:h1d1o",
+  "asof": "2021-12-31T00:00:00+00:00",
+  "health": {
+   "key": "crypto:X:h1d1o",
+   "model_version": "crypto:X:h1d1o@v1",
+   "model_confirmed": true,
+   "asof": "2021-12-31T00:00:00+00:00",
+   "n_predictions": 0,
+   "n_resolved": 0,
+   "monitored_since": "2021-12-31T00:00:00+00:00",
+   "drift": {
+    "available": true,
+    "n_recent": 250,
+    "n_features": 11,
+    "n_flagged": 0,
+    "share_flagged": 0.0,
+    "level": "none",
+    "flagged": [],
+    "table": [
+     {
+      "feature": "log_vol",
+      "psi": 1.4429820864150995,
+      "p_value": 0.09172763083849184,
+      "p_adj": 0.6128306133933596,
+      "flagged": false
+     },
+     {
+      "feature": "mom_1",
+      "psi": 0.026139291030393568,
+      "p_value": 0.7034327518289252,
+      "p_adj": 0.7737760270118177,
+      "flagged": false
+     },
+     {
+      "feature": "mom_5",
+      "psi": 0.10567531166248958,
+      "p_value": 0.5014068655036579,
+      "p_adj": 0.6128306133933596,
+      "flagged": false
+     },
+     {
+      "feature": "mom_20",
+      "psi": 0.3180703236402243,
+      "p_value": 0.46482836240855374,
+      "p_adj": 0.6128306133933596,
+      "flagged": false
+     },
+     {
+      "feature": "mom_60",
+      "psi": 2.444337252546373,
+      "p_value": 0.2549240292628025,
+      "p_adj": 0.6128306133933596,
+      "flagged": false
+     },
+     {
+      "feature": "vol_ratio",
+      "psi": 0.0037225374999257385,
+      "p_value": 0.9746764209341587,
+      "p_adj": 0.9746764209341587,
+      "flagged": false
+     },
+     {
+      "feature": "z20",
+      "psi": 0.19527698886603267,
+      "p_value": 0.42037141249296567,
+      "p_adj": 0.6128306133933596,
+      "flagged": false
+     },
+     {
+      "feature": "dist_hi60",
+      "psi": 1.3355277788444098,
+      "p_value": 0.3677546426561621,
+      "p_adj": 0.6128306133933596,
+      "flagged": false
+     },
+     {
+      "feature": "range_ratio",
+      "psi": 0.32902364440803017,
+      "p_value": 0.22537985368598762,
+      "p_adj": 0.6128306133933596,
+      "flagged": false
+     },
+     {
+      "feature": "volume_z",
+      "psi": 0.02292868087071479,
+      "p_value": 0.26533483398987057,
+      "p_adj": 0.6128306133933596,
+      "flagged": false
+     },
+     {
+      "feature": "funding_lag1",
+      "psi": 0.28946024225584877,
+      "p_value": 0.4597636465953855,
+      "p_adj": 0.6128306133933596,
+      "flagged": false
+     }
+    ]
+   },
+   "status": "insufficient_data",
+   "performance": {
+    "n_resolved": 0
+   },
+   "strategy": {},
+   "cusum": {
+    "available": false,
+    "reason": "0 prédiction(s) résolue(s) < 60"
+   },
+   "degradation": {},
+   "reasons": [
+    "0 prédiction(s) résolue(s) < 60 : trop tôt pour conclure"
+   ],
+   "should_retrain": false
+  },
+  "predictions": {
+   "issued": 4,
+   "resolved": 3,
+   "resolvable_now": 0,
+   "pending": 1,
+   "missing": 0
+  },
+  "state": "confirmed",
+  "champion": {
+   "version_id": "crypto:X:h1d1o@v1",
+   "confirmed": true,
+   "promoted_at": "2026-11-14T07:27:18+00:00",
+   "artifact_sha256": "15ecea693bd571eef55b88c6cb22b7e863af6cc444c1fadc48692d41f44a093d",
+   "protocol_hash": "da34fe1580eed95c",
+   "method": "single"
+  },
+  "last_training": "2026-11-14T07:27:17+00:00",
+  "last_validation": {
+   "status": "PROMOTE",
+   "window": {
+    "end": "2021-12-31T00:00:00+00:00",
+    "start": "2019-04-07T00:00:00+00:00"
+   },
+   "power": {
+    "adequate": false,
+    "alpha": 0.05,
+    "bars_needed_for_plausible_sharpe": 3459,
+    "max_plausible_sharpe": 1.0,
+    "mde_sharpe_annual": 1.8651503449557936,
+    "power": 0.8
+   },
+   "dsr": {
+    "dsr": 0.9999998945113777,
+    "n_trials": 4,
+    "retenu": "pragmatique_mad"
+   }
+  },
+  "recent": {
+   "calibration": {
+    "n": 3,
+    "brier": 0.1409210164161607,
+    "log_loss": 0.46892516925971056,
+    "interval_coverage": 1.0,
+    "nominal_coverage": 0.9
+   },
+   "costs": {
+    "mean_simulated_cost": 0.00019165744693713652,
+    "total_simulated_cost": 0.0005749723408114096
+   }
+  },
+  "alerts": [],
+  "next_review": "2027-05-13T07:27:18+00:00"
+ }
+}

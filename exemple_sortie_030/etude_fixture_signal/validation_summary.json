@@ -1,0 +1,402 @@
+{
+ "status": "PROMOTE",
+ "reasons": [
+  "ALL_CRITERIA_PASSED"
+ ],
+ "explanation": "Tous les critères préétablis sont satisfaits sur un test final jamais consulté.",
+ "protocol_hash": "be4f5001a5c8f4ea",
+ "contract_hash": "2da32b01d8c3cdc0",
+ "final_test_opened": true,
+ "family": "crypto:FIXTURE_SIGNAL:h1d1o",
+ "package_version": "0.3.0",
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-6.18.44-fc-v470-x86_64-with-glibc2.39",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "scipy": "1.18.1",
+  "scikit_learn": "1.9.1",
+  "mmlab": "0.3.0",
+  "protocol_code": "0.3.0-protocol-1",
+  "code_fingerprint": "b2ba18b8a5b9"
+ },
+ "not_covered": [
+  "impact de marché (le prix ne réagit pas à nos ordres)",
+  "carnet d'ordres et microstructure intrajournalière (barres quotidiennes uniquement)",
+  "capacité : seulement estimée si le volume est fourni (voir `capacity_estimate`)",
+  "refus d'ordres, indisponibilité de l'emprunt de titres, interruptions de plateforme",
+  "fiscalité et frais de change du compte"
+ ],
+ "criteria": [
+  {
+   "id": "data_sufficient",
+   "label": "Assez d'observations pour conclure",
+   "passed": true,
+   "value": {
+    "n_test": 998,
+    "n_eff": 650.5
+   },
+   "threshold": {
+    "min_test_obs": 250,
+    "min_n_eff": 150
+   },
+   "detail": ""
+  },
+  {
+   "id": "discrimination",
+   "label": "Discrimination : AUC au-dessus du hasard d'un écart minimal, significative",
+   "passed": true,
+   "value": {
+    "auc": 0.6853432963802291,
+    "p": 0.000999000999000999
+   },
+   "threshold": {
+    "alpha": 0.05,
+    "auc_min": 0.51
+   },
+   "detail": ""
+  },
+  {
+   "id": "calibration",
+   "label": "Calibration : pas pire que la fréquence connue, ECE bornée, pente positive",
+   "passed": true,
+   "value": {
+    "p_worse": 1.0,
+    "ece": 0.04900507116024321,
+    "slope": 1.0692352844441368
+   },
+   "threshold": {
+    "p_worse_min": 0.05,
+    "ece_max": 0.08,
+    "slope_min": 0.0
+   },
+   "detail": ""
+  },
+  {
+   "id": "return_distribution",
+   "label": "Distribution des rendements : couverture honnête, pas pire que la référence sans information, information de classement positive",
+   "passed": true,
+   "value": {
+    "coverage_90": 0.8797595190380761,
+    "pinball_skill": 0.06556915367578,
+    "ic": 0.33824599931939986
+   },
+   "threshold": {
+    "coverage": [
+     0.8,
+     0.97
+    ],
+    "pinball_skill_min": 0.0,
+    "ic_min": 0.0
+   },
+   "detail": ""
+  },
+  {
+   "id": "net_sharpe",
+   "label": "Sharpe net (coûts de base) > 0 et significatif",
+   "passed": true,
+   "value": {
+    "sharpe": 4.973293445447288,
+    "p": 0.000999000999000999,
+    "ci": [
+     3.325771242788657,
+     6.685953498344746
+    ]
+   },
+   "threshold": {
+    "alpha": 0.05
+   },
+   "detail": ""
+  },
+  {
+   "id": "dsr",
+   "label": "Sharpe déflaté (nombre d'essais journalisé) ≥ seuil",
+   "passed": true,
+   "value": {
+    "dsr": 0.9999999212906312,
+    "retenu": "pragmatique_mad",
+    "n_trials": 5
+   },
+   "threshold": {
+    "dsr_min": 0.95
+   },
+   "detail": ""
+  },
+  {
+   "id": "beats_passive",
+   "label": "Surpasse le passif (test apparié)",
+   "passed": true,
+   "value": {
+    "p": 0.000999000999000999,
+    "diff_sharpe": 7.018287077114065
+   },
+   "threshold": {
+    "alpha": 0.05
+   },
+   "detail": ""
+  },
+  {
+   "id": "beats_rule",
+   "label": "Surpasse la règle de tendance simple (test apparié)",
+   "passed": true,
+   "value": {
+    "p": 0.002997002997002997,
+    "diff_sharpe": 3.5157282909329277
+   },
+   "threshold": {
+    "alpha": 0.05
+   },
+   "detail": ""
+  },
+  {
+   "id": "adverse_costs",
+   "label": "Sharpe net > 0 avec des coûts défavorables",
+   "passed": true,
+   "value": {
+    "adverse": 4.862327900137842,
+    "stress": 4.738162207207802
+   },
+   "threshold": {
+    "min": 0.0
+   },
+   "detail": "le scénario stress est rapporté mais n'est pas bloquant"
+  },
+  {
+   "id": "tail_risk",
+   "label": "Risque de queue : ES 5 % et drawdown dans les limites",
+   "passed": true,
+   "value": {
+    "es_ratio_vs_passive_equal_vol": 0.8711733288022973,
+    "max_dd": -0.06538253831646856
+   },
+   "threshold": {
+    "max_es_ratio": 1.5,
+    "max_drawdown": 0.3
+   },
+   "detail": ""
+  },
+  {
+   "id": "stability",
+   "label": "Résultat non concentré sur un seul épisode",
+   "passed": true,
+   "value": {
+    "n_positive": 4,
+    "max_share": 0.3041249143439685
+   },
+   "threshold": {
+    "min_positive": 3,
+    "max_share": 0.6
+   },
+   "detail": ""
+  },
+  {
+   "id": "looks",
+   "label": "Fenêtre finale non épuisée par des consultations répétées",
+   "passed": true,
+   "value": {
+    "looks": 1
+   },
+   "threshold": {
+    "max_looks": 12
+   },
+   "detail": ""
+  }
+ ],
+ "final": {
+  "window": [
+   "2019-04-07T00:00:00+00:00",
+   "2021-12-31T00:00:00+00:00"
+  ],
+  "sharpe": {
+   "sharpe": 4.973293445447288,
+   "ci_low": 3.325771242788657,
+   "ci_high": 6.685953498344746,
+   "p_value": 0.000999000999000999
+  },
+  "dsr": {
+   "publie": {
+    "variant": "publie",
+    "sr0": 0.003923688661134149,
+    "var_sr": 1.082440013564992e-05,
+    "n_trials": 5,
+    "dsr": 0.9999999998467426
+   },
+   "pragmatique_mad": {
+    "variant": "pragmatique_mad",
+    "sr0": 0.04675894577152807,
+    "var_sr": 0.0015372488651821138,
+    "n_trials": 5,
+    "dsr": 0.9999999212906312
+   },
+   "retenu": "pragmatique_mad",
+   "dsr": 0.9999999212906312,
+   "sr0": 0.04675894577152807,
+   "n_trials": 5
+  },
+  "power": {
+   "mde_sharpe_annual": 1.866968337900882,
+   "max_plausible_sharpe": 1.0,
+   "adequate": false,
+   "alpha": 0.05,
+   "power": 0.8,
+   "bars_needed_for_plausible_sharpe": 3466
+  },
+  "alpha_effective": 0.05,
+  "metrics": {
+   "base": {
+    "n_obs": 999,
+    "sharpe": 4.973293445447288,
+    "ann_return": 0.6384985563977132,
+    "ann_vol": 0.100363667576283,
+    "max_dd": -0.06538253831646856,
+    "turnover_ann": 11.847620437399632,
+    "exposure": 0.965965965965966,
+    "cost_drag_ann": 0.009478096349919704,
+    "gross_sharpe": 5.071245254631779,
+    "n_trades": 95,
+    "win_rate_gross": 0.4421052631578947,
+    "avg_gain": 0.04113973158512403,
+    "avg_loss": 0.006335726792366034,
+    "avg_cost": 0.0002730675776083572,
+    "expectancy_net": 0.01438035564954753,
+    "net_return_total": 2.8630998810336483,
+    "gross_return_total": 2.96456359330266,
+    "es_5pct": -0.010780375411822016,
+    "var_5pct": -0.00703650312666128,
+    "worst_period": -0.022736435608981354,
+    "skew": 0.0821579662986432,
+    "kurtosis": 6.825572516470134,
+    "exposure_mean": 0.13566426423898809,
+    "exposure_max": 0.28842611917975763,
+    "costs_paid_total": 0.02594141987279393,
+    "concentration_top5pct_periods": 0.2551183615540992,
+    "share_negative_months": 0.18181818181818182,
+    "n_months": 33,
+    "subperiods": {
+     "block_sharpes": [
+      4.050772383659825,
+      5.40767206148779,
+      6.282642442375736,
+      4.192286764554423
+     ],
+     "n_positive": 4,
+     "max_share": 0.3041249143439685
+    },
+    "n_eff": 650.5127586362099
+   },
+   "adverse": {
+    "n_obs": 999,
+    "sharpe": 4.862327900137842,
+    "ann_return": 0.6211270583637298,
+    "ann_vol": 0.10046116217515302,
+    "max_dd": -0.06851926640559192,
+    "turnover_ann": 11.847620437399632,
+    "exposure": 0.965965965965966,
+    "cost_drag_ann": 0.020140954743579374,
+    "gross_sharpe": 5.071245254631779,
+    "n_trades": 95,
+    "win_rate_gross": 0.4421052631578947,
+    "avg_gain": 0.04113973158512403,
+    "avg_loss": 0.006335726792366034,
+    "avg_cost": 0.000580268602417759,
+    "expectancy_net": 0.014073154624738127,
+    "net_return_total": 2.7520308836735294,
+    "gross_return_total": 2.96456359330266,
+    "es_5pct": -0.01085661100061419,
+    "var_5pct": -0.007037342175652838,
+    "worst_period": -0.022740180078061355,
+    "skew": 0.07125245559493222,
+    "kurtosis": 6.790034594990842,
+    "exposure_mean": 0.13566426423898809,
+    "exposure_max": 0.28842611917975763,
+    "costs_paid_total": 0.05512551722968711,
+    "concentration_top5pct_periods": 0.25592917726611236,
+    "share_negative_months": 0.18181818181818182,
+    "n_months": 33,
+    "subperiods": {
+     "block_sharpes": [
+      3.883934526852214,
+      5.3094294557840795,
+      6.190611202750105,
+      4.108435563292802
+     ],
+     "n_positive": 4,
+     "max_share": 0.3065436897329098
+    },
+    "n_eff": 640.6952079567053
+   },
+   "stress": {
+    "n_obs": 999,
+    "sharpe": 4.738162207207802,
+    "ann_return": 0.6020368781636449,
+    "ann_vol": 0.10059332510019658,
+    "max_dd": -0.07254128747616428,
+    "turnover_ann": 11.847620437399632,
+    "exposure": 0.965965965965966,
+    "cost_drag_ann": 0.031988575180979,
+    "gross_sharpe": 5.071245254631779,
+    "n_trades": 95,
+    "win_rate_gross": 0.4421052631578947,
+    "avg_gain": 0.04113973158512403,
+    "avg_loss": 0.006335726792366034,
+    "avg_cost": 0.0009216030744282055,
+    "expectancy_net": 0.013731820152727683,
+    "net_return_total": 2.6323346511810204,
+    "gross_return_total": 2.96456359330266,
+    "es_5pct": -0.010941317210383267,
+    "var_5pct": -0.007038274452310125,
+    "worst_period": -0.022744340599261354,
+    "skew": 0.058957651694524216,
+    "kurtosis": 6.750905820708013,
+    "exposure_mean": 0.13566426423898809,
+    "exposure_max": 0.28842611917975763,
+    "costs_paid_total": 0.08755229207067952,
+    "concentration_top5pct_periods": 0.25676030170124153,
+    "share_negative_months": 0.21212121212121213,
+    "n_months": 33,
+    "subperiods": {
+     "block_sharpes": [
+      3.6991446786198376,
+      5.198430261995889,
+      6.087548419449656,
+      4.014558363029445
+     ],
+     "n_positive": 4,
+     "max_share": 0.30935814630510555
+    },
+    "n_eff": 630.1106923193482
+   }
+  },
+  "discrimination": {
+   "auc": 0.6853432963802291,
+   "ci_low": 0.6216455744142733,
+   "ci_high": 0.735244398104438,
+   "p_value": 0.000999000999000999,
+   "n": 998,
+   "mde_auc": 0.5567671842071399
+  },
+  "calibration": {
+   "brier": 0.21999303724740338,
+   "brier_benchmark": 0.2548825330661323,
+   "brier_skill": 0.1368846087608382,
+   "log_loss": 0.6298070263398169,
+   "log_loss_benchmark": 0.7036512793831985,
+   "log_loss_gain": 0.0738442530433817,
+   "ece": 0.04900507116024321,
+   "ece_reliable_bins": 10,
+   "in_the_large": 0.031973176341423215,
+   "slope": {
+    "n": 998,
+    "slope": 1.0692352844441368,
+    "intercept": -0.13657816235524675,
+    "slope_ci": [
+     0.8016861201679656,
+     1.36293975886403
+    ]
+   },
+   "p_better": 0.000999000999000999,
+   "p_worse": 1.0,
+   "brier_p_better": 0.000999000999000999
+  }
+ }
+}
