@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "symbol": "SYN021USDT",
+ "market": "crypto",
+ "format": "binance_klines",
+ "options": {},
+ "synthetic": true,
+ "source": "synthétique (mmlab.synthetic)",
+ "license_note": "aucune : données fabriquées",
+ "collected_at_utc": "2026-12-06T14:29:43+00:00",
+ "ingested_at_utc": "2026-12-06T14:29:43+00:00",
+ "raw": {
+  "original_name": "SYN021USDT_24d.csv",
+  "stored_path": "raw\\SYN021USDT\\a09c509b7d16bb3f_SYN021USDT_24d.csv",
+  "sha256": "a09c509b7d16bb3f76311b97b4ce5865457267b881ce9ea6c30ae5980fd00666",
+  "bytes": 139277,
+  "n_rows": 1328,
+  "first": "2021-05-14 00:00:00+00:00",
+  "last": "2024-12-31 00:00:00+00:00"
+ },
+ "parser": {
+  "version": "1",
+  "notes": [
+   "analyseur « binance_klines » v1",
+   "format Binance klines ; horodatage = ouverture de la barre, unité détectée : ms ; barre quotidienne = 00:00 → 24:00 UTC"
+  ]
+ },
+ "adjustment_note": "",
+ "cleaning": [],
+ "quality": {
+  "symbol": "SYN021USDT",
+  "market": "crypto",
+  "n_rows": 1328,
+  "start": "2021-05-14",
+  "end": "2024-12-31",
+  "ok": true,
+  "issues": []
+ },
+ "dataset": {
+  "data_hash": "4b3b397034253374",
+  "n_rows": 1328,
+  "start": "2021-05-14 00:00:00+00:00",
+  "end": "2024-12-31 00:00:00+00:00"
+ },
+ "package_version": "0.4.0",
+ "reproduce": "python -m mmlab data-verify --store sortie_demo\\depot_synthetique --symbol SYN021USDT"
+}

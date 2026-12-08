@@ -1,0 +1,561 @@
+{
+ "status": "PROMOTE",
+ "explanation": "Modèle commun « crypto » : 24 marché(s), 24 624 observations jusqu'au 2024-12-29. Ce qu'il a appris : la volatilité (R² hors échantillon 0,18 contre 0,09 pour la simple persistance) ; la direction (AUC hors pli 0,685, 0,5 = hasard). Les douze critères du test final sont satisfaits : le modèle est confirmé, les positions simulées sont autorisées (aucun ordre réel).",
+ "reasons": [],
+ "final_test_opened": true,
+ "criteria": [
+  {
+   "id": "data_sufficient",
+   "passed": true,
+   "value": {
+    "n_assets": 24,
+    "n_dev_obs": 10253,
+    "n_test_obs": 9600,
+    "n_eff": 345.4060380934847,
+    "n_test": 400
+   },
+   "threshold": {
+    "min_assets": 5,
+    "min_dev_obs": 500,
+    "min_test_obs": 250,
+    "min_n_eff": 150
+   },
+   "detail": "",
+   "label": "Données suffisantes (actifs, dates, observations effectives)"
+  },
+  {
+   "id": "discrimination",
+   "passed": true,
+   "value": 0.6972480978929452,
+   "threshold": {
+    "min_auc": 0.51,
+    "alpha": 0.05
+   },
+   "detail": "p = 0.003",
+   "label": "Discrimination : AUC significativement au-dessus du hasard (test final)"
+  },
+  {
+   "id": "calibration",
+   "passed": true,
+   "value": {
+    "ece": 0.04246226769388966,
+    "slope": 1.0813160016727554,
+    "p_worse": 1.0
+   },
+   "threshold": {
+    "ece_max": 0.08,
+    "slope_min": 0.0
+   },
+   "detail": "",
+   "label": "Calibration : pas pire que la fréquence connue, erreur bornée, pente positive"
+  },
+  {
+   "id": "return_distribution",
+   "passed": true,
+   "value": {
+    "coverage": 0.8777083333333333,
+    "ic": 0.4136350758044171,
+    "ic_p": 0.0033222591362126247
+   },
+   "threshold": {
+    "coverage": [
+     0.8,
+     0.97
+    ],
+    "ic_alpha": 0.2
+   },
+   "detail": "",
+   "label": "Distribution des rendements : intervalle 5–95 % honnête, classement informatif"
+  },
+  {
+   "id": "net_sharpe",
+   "passed": true,
+   "value": 17.564269782546162,
+   "threshold": {
+    "alpha": 0.05
+   },
+   "detail": "p = 0.003",
+   "label": "Sharpe net de coûts positif et significatif"
+  },
+  {
+   "id": "dsr",
+   "passed": true,
+   "value": 1.0,
+   "threshold": 0.95,
+   "detail": "3 essais",
+   "label": "Sharpe déflaté (nombre d'essais journalisés) au-dessus du seuil"
+  },
+  {
+   "id": "beats_passive",
+   "passed": true,
+   "value": 17.032433998449118,
+   "threshold": {
+    "alpha": 0.05
+   },
+   "detail": "",
+   "label": "Bat le passif à risque ciblé (test apparié)"
+  },
+  {
+   "id": "beats_rule",
+   "passed": true,
+   "value": 16.21195939807027,
+   "threshold": {
+    "alpha": 0.05
+   },
+   "detail": "",
+   "label": "Bat la règle de tendance simple (test apparié)"
+  },
+  {
+   "id": "adverse_costs",
+   "passed": true,
+   "value": 16.52476392792944,
+   "threshold": 0.0,
+   "detail": "",
+   "label": "Sharpe encore positif avec des coûts doublés"
+  },
+  {
+   "id": "tail_risk",
+   "passed": true,
+   "value": {
+    "es_ratio": 0.391086996293094,
+    "max_drawdown": -0.006777548092393726
+   },
+   "threshold": {
+    "max_es_ratio": 1.5,
+    "max_drawdown": 0.3
+   },
+   "detail": "",
+   "label": "Risque de queue : déficit attendu et drawdown bornés"
+  },
+  {
+   "id": "stability",
+   "passed": true,
+   "value": {
+    "positive_blocks": 4,
+    "max_block_share": 0.28854432803598445,
+    "share_assets_auc_above_half": 1.0
+   },
+   "threshold": {
+    "min_positive_blocks": 3,
+    "max_block_share": 0.6,
+    "min_share_assets_auc_above_half": 0.55
+   },
+   "detail": "l'avantage doit être réparti sur les marchés, pas concentré sur quelques-uns",
+   "label": "Stabilité : pas concentré sur un seul épisode"
+  },
+  {
+   "id": "looks",
+   "passed": true,
+   "value": 0,
+   "threshold": 12,
+   "detail": "",
+   "label": "Consultations répétées de la fenêtre finale : budget non épuisé"
+  }
+ ],
+ "key": "crypto_POOL_h1d1o",
+ "focus": "SYN000USDT",
+ "version_id": "crypto_POOL_h1d1o@v1",
+ "development": {
+  "candidates": {
+   "logit": {
+    "auc": 0.684512922539346,
+    "auc_ci": [
+     0.6710226144384285,
+     0.6961658737780404
+    ],
+    "p_value": 0.006622516556291391,
+    "log_loss_gain": 0.05557704356820249,
+    "se": 0.0037828283287229193,
+    "sr_bar": 1.0345222977942685,
+    "sharpe": 19.764520747825877,
+    "n_obs": 10253,
+    "n_dates": 483
+   },
+   "gbm": {
+    "auc": 0.681979982908508,
+    "auc_ci": [
+     0.6694665140123085,
+     0.6940682602439051
+    ],
+    "p_value": 0.006622516556291391,
+    "log_loss_gain": 0.05409113049206515,
+    "se": 0.0036663784999728154,
+    "sr_bar": 1.0489765650354284,
+    "sharpe": 20.04066913572591,
+    "n_obs": 10253,
+    "n_dates": 483
+   },
+   "avg": {
+    "auc": 0.6859901059911471,
+    "auc_ci": [
+     0.6731847530358894,
+     0.697703641110062
+    ],
+    "p_value": 0.006622516556291391,
+    "log_loss_gain": 0.05669077856114905,
+    "se": 0.003778392755005257,
+    "sr_bar": 1.036925528806105,
+    "sharpe": 19.810434411839243,
+    "n_obs": 10253,
+    "n_dates": 483
+   }
+  },
+  "selection": {
+   "rule": "règle de l'écart-type : le plus simple parmi les candidats non moins bons que le meilleur d'un écart-type",
+   "chosen": "logit",
+   "gains": {
+    "logit": 0.05557704356820249,
+    "gbm": 0.05409113049206515,
+    "avg": 0.05669077856114905
+   },
+   "ses": {
+    "logit": 0.0037828283287229193,
+    "gbm": 0.0036663784999728154,
+    "avg": 0.003778392755005257
+   }
+  },
+  "screening": {
+   "auc": 0.684512922539346,
+   "p_value": 0.006622516556291391,
+   "alpha": 0.2,
+   "passed": true
+  }
+ },
+ "learning": {
+  "learned": {
+   "direction_val_auc_best": 0.6735552249918202,
+   "direction_oos_auc": 0.684512922539346,
+   "direction_learned": true,
+   "vol_r2_best": 0.1816554441029875,
+   "vol_persistence_r2": 0.08964473752175084,
+   "vol_learned": true
+  },
+  "folds": [
+   {
+    "fold": 1,
+    "start": "2022-07-27",
+    "end": "2023-01-03",
+    "n_fit": 3535,
+    "n_test": 2847,
+    "auc": {
+     "logit": 0.7074220262124647,
+     "gbm": 0.7036541819072373,
+     "avg": 0.708511743468609
+    },
+    "vol_r2": 0.16736346918922318,
+    "dir_learned": true,
+    "vol_learned": true
+   },
+   {
+    "fold": 2,
+    "start": "2023-01-04",
+    "end": "2023-06-13",
+    "n_fit": 5616,
+    "n_test": 3542,
+    "auc": {
+     "logit": 0.6790723990564304,
+     "gbm": 0.6753068005432674,
+     "avg": 0.6798660468108572
+    },
+    "vol_r2": 0.19066706542048706,
+    "dir_learned": true,
+    "vol_learned": true
+   },
+   {
+    "fold": 3,
+    "start": "2023-06-14",
+    "end": "2023-11-21",
+    "n_fit": 8162,
+    "n_test": 3864,
+    "auc": {
+     "logit": 0.679056897247782,
+     "gbm": 0.6771289701970127,
+     "avg": 0.6806690616928588
+    },
+    "vol_r2": 0.15571571818325136,
+    "dir_learned": true,
+    "vol_learned": true
+   }
+  ],
+  "history": [
+   {
+    "ts": "2026-12-06T14:30:26+00:00",
+    "n_assets": 24,
+    "n_rows": 24624,
+    "end": "2024-12-29",
+    "dir_oos_auc": 0.684512922539346,
+    "vol_r2": 0.1816554441029875,
+    "final_auc": 0.6972480978929452,
+    "status": "PROMOTE",
+    "version_id": "crypto_POOL_h1d1o@v1"
+   }
+  ]
+ },
+ "final": {
+  "window": [
+   "2023-11-26",
+   "2024-12-29"
+  ],
+  "sharpe": {
+   "sharpe": 17.564269782546162,
+   "ci_low": 15.072924774070808,
+   "ci_high": 20.68182128423144,
+   "p_value": 0.0033222591362126247,
+   "sr_bar": 0.9193558987013073,
+   "mean_bar": 0.001514726268804762,
+   "n_obs": 400,
+   "n_eff": 345.4060380934847,
+   "skew": 0.4085083826465332,
+   "kurtosis": 10.50557290349774,
+   "gross_sharpe": 18.59761815734344,
+   "turnover": 0.11397705323229922,
+   "exposure_mean": 0.08945993908748108,
+   "share_in_market": 0.9569791666666667
+  },
+  "dsr": {
+   "publie": {
+    "variant": "publie",
+    "sr0": 0.006605142271195618,
+    "var_sr": 5.998813916259716e-05,
+    "n_trials": 3,
+    "dsr": 1.0
+   },
+   "pragmatique_mad": {
+    "variant": "pragmatique_mad",
+    "sr0": 0.042640224807534745,
+    "var_sr": 0.0025,
+    "n_trials": 3,
+    "dsr": 1.0
+   },
+   "retenu": "publie",
+   "dsr": 1.0,
+   "sr0": 0.006605142271195618,
+   "n_trials": 3
+  },
+  "power": {
+   "mde_sharpe_annual": 2.567542803485124,
+   "mde_auc": 0.5770012472626812,
+   "n_eff": 345.4060380934847,
+   "adequate": false
+  },
+  "alpha_effective": 0.05,
+  "discrimination": {
+   "auc": 0.6972480978929452,
+   "n": 9600,
+   "n_dates": 400,
+   "ci_low": 0.6831694958781876,
+   "ci_high": 0.7105587966741901,
+   "p_value": 0.0033222591362126247
+  },
+  "calibration": {
+   "brier": 0.22239156962448864,
+   "brier_benchmark": 0.24997064040088682,
+   "brier_skill": 0.11032923999461952,
+   "log_loss": 0.6351092593544928,
+   "log_loss_benchmark": 0.6930884608318558,
+   "log_loss_gain": 0.05797920147736308,
+   "ece": 0.04246226769388966,
+   "ece_reliable_bins": 10,
+   "in_the_large": 0.04246226769388961,
+   "slope": {
+    "n": 9600,
+    "slope": 1.0813160016727554,
+    "intercept": -0.20344197442580347,
+    "slope_ci": [
+     null,
+     null
+    ]
+   },
+   "p_better": 0.0033222591362126247,
+   "p_worse": 1.0,
+   "brier_p_better": 0.0033222591362126247
+  },
+  "returns": {
+   "coverage": 0.8777083333333333,
+   "nominal": 0.9,
+   "ic_mean": 0.4136350758044171,
+   "ic_ci": [
+    0.38377649393067564,
+    0.4404003998932518
+   ],
+   "ic_p_value": 0.0033222591362126247,
+   "n_ic": 9600
+  },
+  "stability": {
+   "positive_blocks": 4,
+   "max_block_share": 0.28854432803598445
+  },
+  "risk": {
+   "es5": 0.0021310641205535474,
+   "es5_passive": 0.00544907946506218,
+   "max_drawdown": -0.006777548092393726,
+   "es_ratio": 0.391086996293094
+  },
+  "per_asset": [
+   {
+    "symbol": "SYN021USDT",
+    "n": 400,
+    "auc": 0.7732057900597227,
+    "net_mean_bar": 0.0019454418509296215
+   },
+   {
+    "symbol": "SYN001USDT",
+    "n": 400,
+    "auc": 0.7466445065598952,
+    "net_mean_bar": 0.0018166432542956953
+   },
+   {
+    "symbol": "SYN000USDT",
+    "n": 400,
+    "auc": 0.7435146966854284,
+    "net_mean_bar": 0.0013280025763237116
+   },
+   {
+    "symbol": "SYN009USDT",
+    "n": 400,
+    "auc": 0.7353433835845896,
+    "net_mean_bar": 0.0019765948333166274
+   },
+   {
+    "symbol": "SYN004USDT",
+    "n": 400,
+    "auc": 0.7256652661064426,
+    "net_mean_bar": 0.001716715128804335
+   },
+   {
+    "symbol": "SYN018USDT",
+    "n": 400,
+    "auc": 0.7228637991933665,
+    "net_mean_bar": 0.0016325741298206002
+   },
+   {
+    "symbol": "SYN023USDT",
+    "n": 400,
+    "auc": 0.7192060273835449,
+    "net_mean_bar": 0.0016327344540887961
+   },
+   {
+    "symbol": "SYN008USDT",
+    "n": 400,
+    "auc": 0.7147464746474648,
+    "net_mean_bar": 0.001848498932717328
+   },
+   {
+    "symbol": "SYN012USDT",
+    "n": 400,
+    "auc": 0.7119851966692505,
+    "net_mean_bar": 0.0017647864254206223
+   },
+   {
+    "symbol": "SYN003USDT",
+    "n": 400,
+    "auc": 0.7099089635854342,
+    "net_mean_bar": 0.0014337233111251584
+   },
+   {
+    "symbol": "SYN013USDT",
+    "n": 400,
+    "auc": 0.7072914320042052,
+    "net_mean_bar": 0.0014849333240214441
+   },
+   {
+    "symbol": "SYN015USDT",
+    "n": 400,
+    "auc": 0.7034925873146829,
+    "net_mean_bar": 0.0012692245942254002
+   },
+   {
+    "symbol": "SYN014USDT",
+    "n": 400,
+    "auc": 0.7028925723143079,
+    "net_mean_bar": 0.0016609647509571734
+   },
+   {
+    "symbol": "SYN011USDT",
+    "n": 400,
+    "auc": 0.6913055437473431,
+    "net_mean_bar": 0.0017070345088497495
+   },
+   {
+    "symbol": "SYN006USDT",
+    "n": 400,
+    "auc": 0.6898245614035088,
+    "net_mean_bar": 0.001397515442418245
+   },
+   {
+    "symbol": "SYN007USDT",
+    "n": 400,
+    "auc": 0.689467236680917,
+    "net_mean_bar": 0.001594736465303541
+   },
+   {
+    "symbol": "SYN020USDT",
+    "n": 400,
+    "auc": 0.6893463508161154,
+    "net_mean_bar": 0.0016909980379227723
+   },
+   {
+    "symbol": "SYN016USDT",
+    "n": 400,
+    "auc": 0.6817283888874996,
+    "net_mean_bar": 0.0015772498598913443
+   },
+   {
+    "symbol": "SYN002USDT",
+    "n": 400,
+    "auc": 0.6653665366536654,
+    "net_mean_bar": 0.0011868438865914228
+   },
+   {
+    "symbol": "SYN022USDT",
+    "n": 400,
+    "auc": 0.6627165679141979,
+    "net_mean_bar": 0.0008978005550455906
+   },
+   {
+    "symbol": "SYN005USDT",
+    "n": 400,
+    "auc": 0.6472356521956962,
+    "net_mean_bar": 0.0013252665019248555
+   },
+   {
+    "symbol": "SYN017USDT",
+    "n": 400,
+    "auc": 0.6351114010437575,
+    "net_mean_bar": 0.0015768030228139247
+   },
+   {
+    "symbol": "SYN010USDT",
+    "n": 400,
+    "auc": 0.6347428171338552,
+    "net_mean_bar": 0.0009831609610117763
+   },
+   {
+    "symbol": "SYN019USDT",
+    "n": 400,
+    "auc": 0.6303923531178061,
+    "net_mean_bar": 0.0009051836434945454
+   }
+  ],
+  "metrics": {
+   "base": {
+    "sharpe": 17.564269782546162,
+    "n_obs": 400,
+    "subperiods": {
+     "block_sharpes": [
+      17.716698835864683,
+      18.703819847996332,
+      17.963049345628882,
+      16.21378903312028
+     ]
+    }
+   },
+   "adverse": {
+    "sharpe": 16.52476392792944
+   },
+   "stress": {
+    "sharpe": 15.479729294388246
+   }
+  }
+ }
+}
