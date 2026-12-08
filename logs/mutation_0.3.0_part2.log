@@ -1,0 +1,20 @@
+[20] DÉTECTÉE     — protocole modifié accepté sur une fenêtre déjà consultée
+[21] DÉTECTÉE     — Sharpe déflaté qui retient la variante la MOINS exigeante
+[22] DÉTECTÉE     — essais rejetés non comptés pour le Sharpe déflaté
+[23] DÉTECTÉE     — scénarios de coûts sans effet sur les coûts de transaction
+[24] DÉTECTÉE     — perte du vendeur confondue avec l'opposé de la queue basse du long
+[25] DÉTECTÉE     — coût de transaction ignoré dans la décision d'exposition
+[26] DÉTECTÉE     — plafond de levier supprimé (les DEUX gardes : taille à volatilité cible et taille finale)
+[27] DÉTECTÉE     — normalisation GLOBALE des variables dans le scoring de production
+[28] DÉTECTÉE     — retard de disponibilité des variables ignoré
+[29] DÉTECTÉE     — promotion malgré un critère échoué
+[30] DÉTECTÉE     — test final ouvert sans candidat prometteur
+[31] DÉTECTÉE     — puissance ignorée : « aucun champion » alors que le test ne pouvait rien détecter
+[32] DÉTECTÉE     — issue MANQUANTE comptée comme EN ATTENTE
+[33] DÉTECTÉE     — covariance du portefeuille estimée avec des barres FUTURES
+[34] DÉTECTÉE     — latence de publication ignorée : la barre serait connue dès la clôture
+[35] DÉTECTÉE     — série révisée : la valeur du futur visible dans le passé
+[36] DÉTECTÉE     — fichier brut modifié non détecté (empreinte non vérifiée)
+[37] DÉTECTÉE     — données réelles sans provenance acceptées par l'audit
+
+18 mutation(s) détectée(s) sur 18 (mutations 20 à 37 sur 37)

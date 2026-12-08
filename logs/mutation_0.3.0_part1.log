@@ -1,0 +1,21 @@
+[ 1] DÉTECTÉE     — fuite à l'entraînement : le futur est fourni à l'entraîneur
+[ 2] DÉTECTÉE     — référence glissante qui utilise un résultat pas encore connu
+[ 3] DÉTECTÉE     — décision qui regarde la barre suivante (anticipation)
+[ 4] DÉTECTÉE     — promotion sans archiver l'ancien champion
+[ 5] DÉTECTÉE     — rapprochement d'une issue pas encore connue
+[ 6] DÉTECTÉE     — prédiction dupliquée à chaque appel
+[ 7] DÉTECTÉE     — champion remplacé par un candidat qui n'a pas passé la validation
+[ 8] DÉTECTÉE     — artefact chargé sans vérifier son empreinte
+[ 9] DÉTECTÉE     — moteur de prédiction qui importe le code d'entraînement
+[10] DÉTECTÉE     — seuil CUSUM sans calibration (trop bas)
+[11] DÉTECTÉE     — champion non confirmé qui garde sa position
+[12] DÉTECTÉE     — « aucun champion » traité comme une alerte (cycles à répétition sur la même fenêtre)
+[13] DÉTECTÉE     — purge supprimée : le label est réputé connu dès la décision
+[14] DÉTECTÉE     — développement qui déborde sur le test final (labels qui contiennent ses prix)
+[15] DÉTECTÉE     — développement qui déborde : l'invariance au futur est brisée
+[16] DÉTECTÉE     — calibration ajustée sur l'entraînement au lieu de la fenêtre de calibration
+[17] DÉTECTÉE     — empilement dont les poids voient tous les plis, y compris le sien
+[18] DÉTECTÉE     — test final réouvrable sous le même protocole
+[19] DÉTECTÉE     — test final ouvrable sans protocole pré-enregistré
+
+19 mutation(s) détectée(s) sur 19 (mutations 1 à 19 sur 37)

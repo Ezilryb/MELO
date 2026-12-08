@@ -1,0 +1,923 @@
+{
+ "package_version": "0.3.0",
+ "code_fingerprint": "b2ba18b8a5b9",
+ "records_code_fingerprint": "f392c38e21b0",
+ "protocol_code_version": "0.3.0-protocol-1",
+ "generator": "synthétique, marché quotidien 7j/7 de type cryptomonnaie, un actif",
+ "start": "2008-01-02",
+ "end": "2021-12-31",
+ "final_test_bars": 1000,
+ "policy": {
+  "final_test_bars": 1000,
+  "n_folds": 5,
+  "eval_len": 126,
+  "cal_len": 250,
+  "min_train": 750,
+  "embargo": 0,
+  "models": [
+   "logit",
+   "et"
+  ],
+  "use_ensembles": true,
+  "tune": false,
+  "et_estimators": 40,
+  "calibration": "platt",
+  "return_kinds": [
+   "uncond",
+   "mixture"
+  ],
+  "stack_shrink": 0.5,
+  "dev_diagnostics": false,
+  "alpha": 0.05,
+  "screen_alpha": 0.2,
+  "min_dev_obs": 500,
+  "min_test_obs": 250,
+  "min_n_eff_test": 150,
+  "max_plausible_sharpe": 1.0,
+  "power": 0.8,
+  "min_auc_edge": 0.01,
+  "ece_max": 0.08,
+  "coverage_low": 0.8,
+  "coverage_high": 0.97,
+  "dsr_min": 0.95,
+  "min_positive_blocks": 3,
+  "max_block_share": 0.6,
+  "max_es_ratio": 1.5,
+  "max_drawdown": 0.3,
+  "max_looks": 12,
+  "n_boot": 300,
+  "dev_boot": 150,
+  "mean_block": 10,
+  "seed": 0,
+  "thr_mult": 1.0,
+  "vol_target": 0.1,
+  "max_leverage": 1.0,
+  "es_budget": 0.02
+ },
+ "seed0": 1000,
+ "scenarios": {
+  "null": {
+   "scenario": "null",
+   "title": "Aucun signal",
+   "truth": "no_effect",
+   "note": "rendements sans aucune prévisibilité injectée",
+   "n_worlds": 1000,
+   "status_counts": {
+    "PROMOTE": 0,
+    "KEEP_CHAMPION": 0,
+    "NO_CHAMPION": 0,
+    "INSUFFICIENT_EVIDENCE": 1000,
+    "ERROR": 0
+   },
+   "promote_rate": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.003682083896865671
+    ]
+   },
+   "final_test_opened_rate": {
+    "k": 123,
+    "n": 1000,
+    "rate": 0.123,
+    "ci95": [
+     0.1032769096414177,
+     0.14497223867356843
+    ]
+   },
+   "blocking_criteria_among_opened_not_promoted": {
+    "dsr": 123,
+    "beats_passive": 121,
+    "net_sharpe": 120,
+    "discrimination": 119,
+    "beats_rule": 116,
+    "stability": 114,
+    "adverse_costs": 94,
+    "calibration": 75,
+    "return_distribution": 65,
+    "tail_risk": 13
+   },
+   "mean_dev_auc": 0.49542332500282243,
+   "low_power_rate": {
+    "k": 1000,
+    "n": 1000,
+    "rate": 1.0,
+    "ci95": [
+     0.9963179161031344,
+     1.0
+    ]
+   },
+   "mean_seconds": 0.74742,
+   "rate_name": "fausse promotion",
+   "worlds_needed_for_1pct_bound_with_zero_events": 299,
+   "worlds_needed_for_plus_minus_5pts": 16
+  },
+  "weak": {
+   "scenario": "weak",
+   "title": "Signal faible",
+   "truth": "effect",
+   "note": "tendance injectée : 10 % de la volatilité quotidienne",
+   "n_worlds": 80,
+   "status_counts": {
+    "PROMOTE": 0,
+    "KEEP_CHAMPION": 0,
+    "NO_CHAMPION": 0,
+    "INSUFFICIENT_EVIDENCE": 80,
+    "ERROR": 0
+   },
+   "promote_rate": {
+    "k": 0,
+    "n": 80,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.045064035067692285
+    ]
+   },
+   "final_test_opened_rate": {
+    "k": 12,
+    "n": 80,
+    "rate": 0.15,
+    "ci95": [
+     0.07998156130971384,
+     0.2473641115928976
+    ]
+   },
+   "blocking_criteria_among_opened_not_promoted": {
+    "dsr": 12,
+    "beats_passive": 12,
+    "discrimination": 11,
+    "net_sharpe": 11,
+    "beats_rule": 11,
+    "stability": 11,
+    "adverse_costs": 10,
+    "calibration": 7,
+    "return_distribution": 7,
+    "tail_risk": 1
+   },
+   "mean_dev_auc": 0.49088760483276933,
+   "low_power_rate": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9549359649323077,
+     1.0
+    ]
+   },
+   "mean_seconds": 0.783125,
+   "rate_name": "détection (puissance)",
+   "worlds_needed_for_1pct_bound_with_zero_events": 299,
+   "worlds_needed_for_plus_minus_5pts": 16
+  },
+  "medium": {
+   "scenario": "medium",
+   "title": "Signal moyen",
+   "truth": "effect",
+   "note": "",
+   "n_worlds": 80,
+   "status_counts": {
+    "PROMOTE": 8,
+    "KEEP_CHAMPION": 0,
+    "NO_CHAMPION": 0,
+    "INSUFFICIENT_EVIDENCE": 72,
+    "ERROR": 0
+   },
+   "promote_rate": {
+    "k": 8,
+    "n": 80,
+    "rate": 0.1,
+    "ci95": [
+     0.044170940153629046,
+     0.18756510746343164
+    ]
+   },
+   "final_test_opened_rate": {
+    "k": 56,
+    "n": 80,
+    "rate": 0.7,
+    "ci95": [
+     0.5872406769186242,
+     0.7974260708533272
+    ]
+   },
+   "blocking_criteria_among_opened_not_promoted": {
+    "beats_rule": 36,
+    "beats_passive": 33,
+    "dsr": 29,
+    "stability": 18,
+    "calibration": 11,
+    "net_sharpe": 11,
+    "discrimination": 11,
+    "return_distribution": 3,
+    "adverse_costs": 3,
+    "tail_risk": 1
+   },
+   "mean_dev_auc": 0.5424271379380738,
+   "low_power_rate": {
+    "k": 72,
+    "n": 80,
+    "rate": 0.9,
+    "ci95": [
+     0.8124348925365683,
+     0.955829059846371
+    ]
+   },
+   "mean_seconds": 1.0645,
+   "rate_name": "détection (puissance)",
+   "worlds_needed_for_1pct_bound_with_zero_events": 299,
+   "worlds_needed_for_plus_minus_5pts": 139
+  },
+  "strong": {
+   "scenario": "strong",
+   "title": "Signal fort",
+   "truth": "effect",
+   "note": "",
+   "n_worlds": 80,
+   "status_counts": {
+    "PROMOTE": 44,
+    "KEEP_CHAMPION": 0,
+    "NO_CHAMPION": 0,
+    "INSUFFICIENT_EVIDENCE": 36,
+    "ERROR": 0
+   },
+   "promote_rate": {
+    "k": 44,
+    "n": 80,
+    "rate": 0.55,
+    "ci95": [
+     0.43467397909415295,
+     0.6615136155101845
+    ]
+   },
+   "final_test_opened_rate": {
+    "k": 79,
+    "n": 80,
+    "rate": 0.9875,
+    "ci95": [
+     0.9323122155360776,
+     0.9996835774723672
+    ]
+   },
+   "blocking_criteria_among_opened_not_promoted": {
+    "calibration": 19,
+    "beats_rule": 17,
+    "beats_passive": 4,
+    "dsr": 2,
+    "stability": 2,
+    "return_distribution": 1,
+    "net_sharpe": 1
+   },
+   "mean_dev_auc": 0.6539467237000032,
+   "low_power_rate": {
+    "k": 36,
+    "n": 80,
+    "rate": 0.45,
+    "ci95": [
+     0.3384863844898155,
+     0.565326020905847
+    ]
+   },
+   "mean_seconds": 1.209625,
+   "rate_name": "détection (puissance)",
+   "worlds_needed_for_1pct_bound_with_zero_events": 299,
+   "worlds_needed_for_plus_minus_5pts": 381
+  },
+  "transient_before_test": {
+   "scenario": "transient_before_test",
+   "title": "Signal qui disparaît avant le test final",
+   "truth": "effect_lost",
+   "note": "le développement voit l'effet ; le test final n'en voit plus",
+   "n_worlds": 120,
+   "status_counts": {
+    "PROMOTE": 0,
+    "KEEP_CHAMPION": 0,
+    "NO_CHAMPION": 0,
+    "INSUFFICIENT_EVIDENCE": 120,
+    "ERROR": 0
+   },
+   "promote_rate": {
+    "k": 0,
+    "n": 120,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03027297257742007
+    ]
+   },
+   "final_test_opened_rate": {
+    "k": 118,
+    "n": 120,
+    "rate": 0.9833333333333333,
+    "ci95": [
+     0.9410907805329731,
+     0.9979751776623069
+    ]
+   },
+   "blocking_criteria_among_opened_not_promoted": {
+    "dsr": 118,
+    "beats_passive": 117,
+    "discrimination": 116,
+    "net_sharpe": 116,
+    "beats_rule": 116,
+    "stability": 112,
+    "return_distribution": 110,
+    "calibration": 105,
+    "adverse_costs": 98,
+    "tail_risk": 22
+   },
+   "mean_dev_auc": 0.6482740079194763,
+   "low_power_rate": {
+    "k": 120,
+    "n": 120,
+    "rate": 1.0,
+    "ci95": [
+     0.9697270274225799,
+     1.0
+    ]
+   },
+   "mean_seconds": 1.2016666666666667,
+   "rate_name": "fausse promotion",
+   "worlds_needed_for_1pct_bound_with_zero_events": 299,
+   "worlds_needed_for_plus_minus_5pts": 16
+  },
+  "sign_flip_before_test": {
+   "scenario": "sign_flip_before_test",
+   "title": "Inversion de signe avant le test final",
+   "truth": "effect_lost",
+   "note": "ce qui prédisait la hausse prédit la baisse dès le test final",
+   "n_worlds": 120,
+   "status_counts": {
+    "PROMOTE": 0,
+    "KEEP_CHAMPION": 0,
+    "NO_CHAMPION": 0,
+    "INSUFFICIENT_EVIDENCE": 120,
+    "ERROR": 0
+   },
+   "promote_rate": {
+    "k": 0,
+    "n": 120,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.03027297257742007
+    ]
+   },
+   "final_test_opened_rate": {
+    "k": 118,
+    "n": 120,
+    "rate": 0.9833333333333333,
+    "ci95": [
+     0.9410907805329731,
+     0.9979751776623069
+    ]
+   },
+   "blocking_criteria_among_opened_not_promoted": {
+    "discrimination": 118,
+    "calibration": 118,
+    "return_distribution": 118,
+    "net_sharpe": 118,
+    "dsr": 118,
+    "beats_passive": 118,
+    "beats_rule": 118,
+    "adverse_costs": 118,
+    "stability": 118,
+    "tail_risk": 112
+   },
+   "mean_dev_auc": 0.6482740079194763,
+   "low_power_rate": {
+    "k": 120,
+    "n": 120,
+    "rate": 1.0,
+    "ci95": [
+     0.9697270274225799,
+     1.0
+    ]
+   },
+   "mean_seconds": 1.148,
+   "rate_name": "fausse promotion",
+   "worlds_needed_for_1pct_bound_with_zero_events": 299,
+   "worlds_needed_for_plus_minus_5pts": 16
+  },
+  "vol_regime_change": {
+   "scenario": "vol_regime_change",
+   "title": "Changement de régime de volatilité (sans signal)",
+   "truth": "no_effect",
+   "note": "volatilité ×2.5 dès le test final",
+   "n_worlds": 200,
+   "status_counts": {
+    "PROMOTE": 0,
+    "KEEP_CHAMPION": 0,
+    "NO_CHAMPION": 0,
+    "INSUFFICIENT_EVIDENCE": 200,
+    "ERROR": 0
+   },
+   "promote_rate": {
+    "k": 0,
+    "n": 200,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.01827534035513624
+    ]
+   },
+   "final_test_opened_rate": {
+    "k": 24,
+    "n": 200,
+    "rate": 0.12,
+    "ci95": [
+     0.07842024799636271,
+     0.1732723511641222
+    ]
+   },
+   "blocking_criteria_among_opened_not_promoted": {
+    "discrimination": 24,
+    "net_sharpe": 24,
+    "dsr": 24,
+    "beats_passive": 23,
+    "beats_rule": 23,
+    "stability": 23,
+    "return_distribution": 22,
+    "calibration": 17,
+    "adverse_costs": 13,
+    "tail_risk": 3
+   },
+   "mean_dev_auc": 0.49541441236655376,
+   "low_power_rate": {
+    "k": 200,
+    "n": 200,
+    "rate": 1.0,
+    "ci95": [
+     0.9817246596448638,
+     1.0
+    ]
+   },
+   "mean_seconds": 0.7530500000000001,
+   "rate_name": "fausse promotion",
+   "worlds_needed_for_1pct_bound_with_zero_events": 299,
+   "worlds_needed_for_plus_minus_5pts": 16
+  },
+  "fat_tails": {
+   "scenario": "fat_tails",
+   "title": "Queues très épaisses (sans signal)",
+   "truth": "no_effect",
+   "note": "Student à 2,3 degrés de liberté : kurtosis quasi infinie",
+   "n_worlds": 200,
+   "status_counts": {
+    "PROMOTE": 0,
+    "KEEP_CHAMPION": 0,
+    "NO_CHAMPION": 0,
+    "INSUFFICIENT_EVIDENCE": 200,
+    "ERROR": 0
+   },
+   "promote_rate": {
+    "k": 0,
+    "n": 200,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.01827534035513624
+    ]
+   },
+   "final_test_opened_rate": {
+    "k": 38,
+    "n": 200,
+    "rate": 0.19,
+    "ci95": [
+     0.13810312537283964,
+     0.25133151862374414
+    ]
+   },
+   "blocking_criteria_among_opened_not_promoted": {
+    "dsr": 38,
+    "beats_passive": 37,
+    "beats_rule": 37,
+    "discrimination": 36,
+    "net_sharpe": 35,
+    "stability": 35,
+    "adverse_costs": 28,
+    "calibration": 25,
+    "return_distribution": 20,
+    "tail_risk": 5
+   },
+   "mean_dev_auc": 0.49770639234308034,
+   "low_power_rate": {
+    "k": 200,
+    "n": 200,
+    "rate": 1.0,
+    "ci95": [
+     0.9817246596448638,
+     1.0
+    ]
+   },
+   "mean_seconds": 0.77555,
+   "rate_name": "fausse promotion",
+   "worlds_needed_for_1pct_bound_with_zero_events": 299,
+   "worlds_needed_for_plus_minus_5pts": 16
+  },
+  "data_faults": {
+   "scenario": "data_faults",
+   "title": "Trous, révisions et calendrier perturbé (sans signal)",
+   "truth": "no_effect",
+   "note": "3 % de barres manquantes, un trou de 20 barres, 0,5 % de cours révisés après coup",
+   "n_worlds": 80,
+   "status_counts": {
+    "PROMOTE": 0,
+    "KEEP_CHAMPION": 0,
+    "NO_CHAMPION": 0,
+    "INSUFFICIENT_EVIDENCE": 80,
+    "ERROR": 0
+   },
+   "promote_rate": {
+    "k": 0,
+    "n": 80,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.045064035067692285
+    ]
+   },
+   "final_test_opened_rate": {
+    "k": 9,
+    "n": 80,
+    "rate": 0.1125,
+    "ci95": [
+     0.05275151314568753,
+     0.20284659191699014
+    ]
+   },
+   "blocking_criteria_among_opened_not_promoted": {
+    "discrimination": 9,
+    "dsr": 9,
+    "net_sharpe": 8,
+    "beats_passive": 8,
+    "beats_rule": 8,
+    "adverse_costs": 8,
+    "stability": 8,
+    "calibration": 5,
+    "return_distribution": 5
+   },
+   "mean_dev_auc": 0.49628499378567986,
+   "low_power_rate": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9549359649323077,
+     1.0
+    ]
+   },
+   "mean_seconds": 0.8182499999999999,
+   "rate_name": "fausse promotion",
+   "worlds_needed_for_1pct_bound_with_zero_events": 299,
+   "worlds_needed_for_plus_minus_5pts": 16
+  },
+  "costs_underestimated": {
+   "scenario": "costs_underestimated",
+   "title": "Signal fort mais coûts réels sous-estimés",
+   "truth": "effect",
+   "note": "les coûts réels valent 8 fois ceux du modèle (le protocole teste ×2 et ×3) ; promotion « dangereuse » si le Sharpe réel est <= 0",
+   "n_worlds": 80,
+   "status_counts": {
+    "PROMOTE": 44,
+    "KEEP_CHAMPION": 0,
+    "NO_CHAMPION": 0,
+    "INSUFFICIENT_EVIDENCE": 36,
+    "ERROR": 0
+   },
+   "promote_rate": {
+    "k": 44,
+    "n": 80,
+    "rate": 0.55,
+    "ci95": [
+     0.43467397909415295,
+     0.6615136155101845
+    ]
+   },
+   "final_test_opened_rate": {
+    "k": 79,
+    "n": 80,
+    "rate": 0.9875,
+    "ci95": [
+     0.9323122155360776,
+     0.9996835774723672
+    ]
+   },
+   "blocking_criteria_among_opened_not_promoted": {
+    "calibration": 19,
+    "beats_rule": 17,
+    "beats_passive": 4,
+    "dsr": 2,
+    "stability": 2,
+    "return_distribution": 1,
+    "net_sharpe": 1
+   },
+   "mean_dev_auc": 0.6539467237000032,
+   "low_power_rate": {
+    "k": 36,
+    "n": 80,
+    "rate": 0.45,
+    "ci95": [
+     0.3384863844898155,
+     0.565326020905847
+    ]
+   },
+   "mean_seconds": 1.243875,
+   "rate_name": "détection (puissance)",
+   "worlds_needed_for_1pct_bound_with_zero_events": 299,
+   "worlds_needed_for_plus_minus_5pts": 381,
+   "unsafe_promotions_true_net_sharpe_le_0": {
+    "k": 0,
+    "n": 80,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.045064035067692285
+    ]
+   },
+   "breakeven_cost_multiple_of_promoted": {
+    "median": 16.0,
+    "min": 8.0,
+    "n": 44,
+    "grid": "plus grand multiple testé (1, 2, 4, 8, 16, 32) avec Sharpe > 0"
+   }
+  },
+  "stable_after_promotion": {
+   "scenario": "stable_after_promotion",
+   "title": "Signal fort qui persiste après la promotion",
+   "truth": "effect",
+   "note": "mesure des FAUSSES ALARMES du suivi quand l'avantage persiste",
+   "n_worlds": 80,
+   "status_counts": {
+    "PROMOTE": 55,
+    "KEEP_CHAMPION": 0,
+    "NO_CHAMPION": 0,
+    "INSUFFICIENT_EVIDENCE": 25,
+    "ERROR": 0
+   },
+   "promote_rate": {
+    "k": 55,
+    "n": 80,
+    "rate": 0.6875,
+    "ci95": [
+     0.5741109261435506,
+     0.7865253688912327
+    ]
+   },
+   "final_test_opened_rate": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9549359649323077,
+     1.0
+    ]
+   },
+   "blocking_criteria_among_opened_not_promoted": {
+    "calibration": 16,
+    "beats_rule": 11,
+    "beats_passive": 5
+   },
+   "mean_dev_auc": 0.640383219938306,
+   "low_power_rate": {
+    "k": 25,
+    "n": 80,
+    "rate": 0.3125,
+    "ci95": [
+     0.21347463110876733,
+     0.4258890738564494
+    ]
+   },
+   "mean_seconds": 1.183,
+   "rate_name": "détection (puissance)",
+   "worlds_needed_for_1pct_bound_with_zero_events": 299,
+   "worlds_needed_for_plus_minus_5pts": 331,
+   "monitoring": {
+    "n_promoted_with_monitor": 55,
+    "alarm_rate": {
+     "k": 6,
+     "n": 55,
+     "rate": 0.10909090909090909,
+     "ci95": [
+      0.04110150482249415,
+      0.22247090834022912
+     ]
+    },
+    "relationship_drift_flag_rate": {
+     "k": 0,
+     "n": 55,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0648707608254246
+     ]
+    },
+    "net_deterioration_flag_rate": {
+     "k": 1,
+     "n": 55,
+     "rate": 0.01818181818181818,
+     "ci95": [
+      0.0004602178487956976,
+      0.0971910157492534
+     ]
+    },
+    "delay_bars": {
+     "median": 335.0,
+     "p25": 245.75,
+     "p75": 423.5,
+     "n": 6
+    },
+    "censored_no_alarm_within_monitor": 49,
+    "monitor_bars": 500,
+    "reading": "fausses alarmes quand l'avantage persiste"
+   }
+  },
+  "vanish_after_promotion": {
+   "scenario": "vanish_after_promotion",
+   "title": "Signal qui disparaît après la promotion",
+   "truth": "effect_then_lost",
+   "note": "mesure du DÉLAI DE DÉTECTION du suivi",
+   "n_worlds": 80,
+   "status_counts": {
+    "PROMOTE": 55,
+    "KEEP_CHAMPION": 0,
+    "NO_CHAMPION": 0,
+    "INSUFFICIENT_EVIDENCE": 25,
+    "ERROR": 0
+   },
+   "promote_rate": {
+    "k": 55,
+    "n": 80,
+    "rate": 0.6875,
+    "ci95": [
+     0.5741109261435506,
+     0.7865253688912327
+    ]
+   },
+   "final_test_opened_rate": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9549359649323077,
+     1.0
+    ]
+   },
+   "blocking_criteria_among_opened_not_promoted": {
+    "calibration": 16,
+    "beats_rule": 11,
+    "beats_passive": 5
+   },
+   "mean_dev_auc": 0.640383219938306,
+   "low_power_rate": {
+    "k": 25,
+    "n": 80,
+    "rate": 0.3125,
+    "ci95": [
+     0.21347463110876733,
+     0.4258890738564494
+    ]
+   },
+   "mean_seconds": 1.16425,
+   "rate_name": "promotion légitime (l'effet existe pendant la validation, puis disparaît)",
+   "worlds_needed_for_1pct_bound_with_zero_events": 299,
+   "worlds_needed_for_plus_minus_5pts": 331,
+   "monitoring": {
+    "n_promoted_with_monitor": 55,
+    "alarm_rate": {
+     "k": 51,
+     "n": 55,
+     "rate": 0.9272727272727272,
+     "ci95": [
+      0.8241324647160317,
+      0.97982946664677
+     ]
+    },
+    "relationship_drift_flag_rate": {
+     "k": 37,
+     "n": 55,
+     "rate": 0.6727272727272727,
+     "ci95": [
+      0.5329289517645852,
+      0.7931918831325925
+     ]
+    },
+    "net_deterioration_flag_rate": {
+     "k": 47,
+     "n": 55,
+     "rate": 0.8545454545454545,
+     "ci95": [
+      0.7333676840573415,
+      0.9350485766689969
+     ]
+    },
+    "delay_bars": {
+     "median": 313.0,
+     "p25": 244.0,
+     "p75": 352.5,
+     "n": 51
+    },
+    "censored_no_alarm_within_monitor": 4,
+    "monitor_bars": 500,
+    "reading": "délai (en barres) entre le changement et l'alarme"
+   }
+  },
+  "flip_after_promotion": {
+   "scenario": "flip_after_promotion",
+   "title": "Signal qui s'inverse après la promotion",
+   "truth": "effect_then_lost",
+   "note": "mesure du DÉLAI DE DÉTECTION du suivi",
+   "n_worlds": 80,
+   "status_counts": {
+    "PROMOTE": 55,
+    "KEEP_CHAMPION": 0,
+    "NO_CHAMPION": 0,
+    "INSUFFICIENT_EVIDENCE": 25,
+    "ERROR": 0
+   },
+   "promote_rate": {
+    "k": 55,
+    "n": 80,
+    "rate": 0.6875,
+    "ci95": [
+     0.5741109261435506,
+     0.7865253688912327
+    ]
+   },
+   "final_test_opened_rate": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9549359649323077,
+     1.0
+    ]
+   },
+   "blocking_criteria_among_opened_not_promoted": {
+    "calibration": 16,
+    "beats_rule": 11,
+    "beats_passive": 5
+   },
+   "mean_dev_auc": 0.640383219938306,
+   "low_power_rate": {
+    "k": 25,
+    "n": 80,
+    "rate": 0.3125,
+    "ci95": [
+     0.21347463110876733,
+     0.4258890738564494
+    ]
+   },
+   "mean_seconds": 1.1019999999999999,
+   "rate_name": "promotion légitime (l'effet existe pendant la validation, puis disparaît)",
+   "worlds_needed_for_1pct_bound_with_zero_events": 299,
+   "worlds_needed_for_plus_minus_5pts": 331,
+   "monitoring": {
+    "n_promoted_with_monitor": 55,
+    "alarm_rate": {
+     "k": 55,
+     "n": 55,
+     "rate": 1.0,
+     "ci95": [
+      0.9351292391745754,
+      1.0
+     ]
+    },
+    "relationship_drift_flag_rate": {
+     "k": 55,
+     "n": 55,
+     "rate": 1.0,
+     "ci95": [
+      0.9351292391745754,
+      1.0
+     ]
+    },
+    "net_deterioration_flag_rate": {
+     "k": 55,
+     "n": 55,
+     "rate": 1.0,
+     "ci95": [
+      0.9351292391745754,
+      1.0
+     ]
+    },
+    "delay_bars": {
+     "median": 225.0,
+     "p25": 207.0,
+     "p75": 289.5,
+     "n": 55
+    },
+    "censored_no_alarm_within_monitor": 0,
+    "monitor_bars": 500,
+    "reading": "délai (en barres) entre le changement et l'alarme"
+   }
+  }
+ },
+ "limits": [
+  "mondes synthétiques : ces taux décrivent le protocole, pas des marchés réels",
+  "un seul actif : les corrélations ne sont pas simulées",
+  "politique allégée (modèles : régression logistique et arbres extrêmement aléatoires)"
+ ]
+}

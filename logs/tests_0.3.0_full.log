@@ -1,0 +1,141 @@
+FIXTURE_BTC : 3652 barres (2012-01-02 → 2021-12-31) · empreinte 9f19e89f1ca5afe8
+qualité : rendements_extremes(1) · verdict d'audit : UTILISABLE_AVEC_RESERVES
+manifeste : /tmp/mmlab_cli_9qkkxn7_/store/manifests/FIXTURE_BTC.json · audit : /tmp/mmlab_cli_9qkkxn7_/store/audit/FIXTURE_BTC/data_audit.html
+{
+ "symbol": "FIXTURE_BTC",
+ "raw_file_exists": true,
+ "raw_sha256_ok": true,
+ "dataset_hash_reproduced": true,
+ "differences": [],
+ "package_version_manifest": "0.3.0",
+ "package_version_now": "0.3.0",
+ "ok": true
+}
+FIXTURE_BTC  UTILISABLE_AVEC_RESERVES   bloquants 0 · réserves 3
+rapport : /tmp/mmlab_cli_9qkkxn7_/audit/data_audit.html · données : /tmp/mmlab_cli_9qkkxn7_/audit/data_audit.json
+FIXTURE_BTC : INSUFFICIENT_EVIDENCE — Aucun candidat ne classe la direction mieux que le hasard en développement : le test final n'a pas été ouvert (il reste disponible). Mais le développement est trop court pour détecter un avantage plausible : absence de preuve, pas preuve d'absence.
+rapports : /tmp/mmlab_cli_9qkkxn7_/etude/training_report.html · /tmp/mmlab_cli_9qkkxn7_/etude/validation_report.html · /tmp/mmlab_cli_9qkkxn7_/etude/validation_summary.json · journal des essais : /tmp/mmlab_cli_9qkkxn7_/etude/protocol_ledger.sqlite
+{
+ "symbol": "FIXTURE_BTC",
+ "raw_file_exists": true,
+ "raw_sha256_ok": false,
+ "dataset_hash_reproduced": true,
+ "differences": [
+  "le fichier brut a été modifié depuis l'importation (empreinte SHA-256 différente)"
+ ],
+ "package_version_manifest": "0.3.0",
+ "package_version_now": "0.3.0",
+ "ok": false
+}
+  OK   test_cli030::test_cli_import_verify_audit_and_study_end_to_end (0.8s)
+usage: mmlab data-import [-h] --file FILE --symbol SYMBOL --market
+                         {equity,etf,fx,crypto,futures} --format
+                         {binance_klines,futures_contracts,fx_bidask,generic,stooq,yahoo}
+                         --source SOURCE --license LICENSE [--store STORE]
+                         [--collected-at COLLECTED_AT]
+                         [--adjustment-note ADJUSTMENT_NOTE] [--option OPTION]
+                         [--synthetic]
+mmlab data-import: error: the following arguments are required: --source, --license
+  OK   test_cli030::test_cli_refuses_a_file_without_documented_provenance_arguments (0.0s)
+  OK   test_costs_calibration_returns::test_a_high_auc_does_not_prove_good_probabilities (0.6s)
+  OK   test_costs_calibration_returns::test_calibration_repairs_probabilities_without_changing_the_ranking (2.9s)
+  OK   test_costs_calibration_returns::test_calibrator_falls_back_to_identity_when_the_window_is_too_short (0.0s)
+  OK   test_costs_calibration_returns::test_capacity_is_estimated_only_when_volume_exists (0.0s)
+  OK   test_costs_calibration_returns::test_cost_scenarios_are_monotone_and_only_amplify_costs_never_income (0.0s)
+  OK   test_costs_calibration_returns::test_exposure_respects_costs_a_risk_budget_and_never_levers_up (0.0s)
+  OK   test_costs_calibration_returns::test_extended_metrics_report_risk_exposure_costs_and_equal_risk_comparison (0.0s)
+  OK   test_costs_calibration_returns::test_permutation_importance_finds_the_feature_that_matters_and_stability_rewards_consistency (0.0s)
+  OK   test_costs_calibration_returns::test_reliability_bins_report_their_counts_and_flag_thin_ones (0.0s)
+  OK   test_costs_calibration_returns::test_return_distribution_has_honest_coverage_and_beats_the_unconditional_reference (0.0s)
+  OK   test_costs_calibration_returns::test_roc_auc_matches_the_rank_definition (0.0s)
+  OK   test_costs_calibration_returns::test_short_side_uses_the_upper_tail_and_is_not_the_mirror_of_the_long_side (0.0s)
+  OK   test_cycle_v3::test_a_second_cycle_on_the_same_window_cannot_reopen_the_final_test_and_leaves_the_registry_untouched (1.6s)
+  OK   test_cycle_v3::test_cycle_promotes_into_the_registry_with_a_validation_the_monitor_can_use (0.0s)
+  OK   test_cycle_v3::test_net_performance_and_execution_capacity_checks (0.0s)
+  OK   test_cycle_v3::test_no_candidate_is_a_normal_outcome_and_no_champion_means_no_prediction (0.6s)
+  OK   test_cycle_v3::test_prediction_engine_emits_the_extended_schema_and_reconcile_separates_pending_from_missing (0.1s)
+  OK   test_cycle_v3::test_relationship_drift_detects_a_lost_or_inverted_relation_but_not_a_stable_one (0.3s)
+  OK   test_data_markets::test_equity_corporate_actions_are_recovered (0.0s)
+  OK   test_data_markets::test_futures_continuous_series_has_no_roll_gap (0.0s)
+  OK   test_data_markets::test_market_specific_costs (0.0s)
+  OK   test_data_markets::test_quality_checks_and_cleaning (0.0s)
+  OK   test_engine::test_backtest_arithmetic_delay_and_trades (0.0s)
+  OK   test_engine::test_causality_audit_catches_leaks (0.1s)
+  OK   test_engine::test_execution_on_the_same_bar_is_refused (0.0s)
+  OK   test_engine::test_garch_recovers_parameters (0.2s)
+  OK   test_engine::test_statistics_properties (0.0s)
+  OK   test_engine::test_walk_forward_never_trains_on_unknown_labels (0.0s)
+  OK   test_leakage::test_bundle_scoring_is_causal_and_independent_of_future_bars (0.9s)
+  OK   test_leakage::test_calibrator_is_fitted_on_the_calibration_window_only (0.7s)
+  OK   test_leakage::test_contract_feature_lag_delays_every_feature_by_that_many_bars (0.0s)
+  OK   test_leakage::test_final_test_data_cannot_influence_development_selection_or_the_frozen_model (0.7s)
+  OK   test_leakage::test_stacking_weights_of_a_fold_use_only_earlier_folds (0.0s)
+  OK   test_leakage::test_the_probe_detects_a_global_normalisation_leak (0.0s)
+  OK   test_lifecycle::test_champion_is_kept_when_the_effect_disappears_and_flagged_unconfirmed (1.6s)
+  OK   test_lifecycle::test_cusum_controls_false_alarms_and_detects_loss_of_skill (1.3s)
+  OK   test_lifecycle::test_cycle_promotes_real_effect_rejects_noise_and_respects_schedule (1.5s)
+  OK   test_lifecycle::test_data_store_is_incremental_detects_revisions_and_drops_incomplete_bars (0.3s)
+  OK   test_lifecycle::test_degradation_test_and_feature_drift (0.0s)
+  OK   test_lifecycle::test_lab_runs_a_few_days_end_to_end_and_closes_every_connection (1.2s)
+  OK   test_lifecycle::test_labels_baseline_and_schema_are_causal (0.0s)
+  OK   test_lifecycle::test_lifecycle_demo_tiny_runs_and_writes_report (8.2s)
+  OK   test_lifecycle::test_model_registry_versions_single_champion_and_integrity (0.1s)
+  OK   test_lifecycle::test_no_champion_is_not_an_alert_and_alerts_are_rate_limited (0.7s)
+  OK   test_lifecycle::test_prediction_engine_is_readonly_idempotent_and_flags_unconfirmed (0.8s)
+  OK   test_lifecycle::test_prediction_environment_cannot_import_training_or_research_code (0.0s)
+  OK   test_lifecycle::test_probability_metrics_and_auc_test (0.1s)
+  OK   test_lifecycle::test_reconcile_waits_for_outcomes_and_never_edits_predictions (0.1s)
+  OK   test_lifecycle::test_research_environment_has_its_own_storage_and_touches_no_model (0.2s)
+  OK   test_lifecycle::test_score_frame_is_causal_and_identical_to_serving (0.1s)
+  OK   test_lifecycle::test_training_never_sees_the_future_and_is_reproducible (0.2s)
+  OK   test_portfolio_simulator::test_a_correlation_spike_reduces_exposure_instead_of_silently_doubling_the_risk (0.7s)
+  OK   test_portfolio_simulator::test_assets_on_different_calendars_are_refused_not_papered_over (0.0s)
+  OK   test_portfolio_simulator::test_covariance_and_weights_use_only_the_past (0.5s)
+  OK   test_portfolio_simulator::test_joint_simulation_respects_the_risk_budget_that_a_sum_of_independent_backtests_ignores (0.2s)
+  OK   test_portfolio_simulator::test_no_leverage_and_per_asset_caps_hold_even_for_extreme_desired_exposures (0.4s)
+  OK   test_portfolio_simulator::test_portfolio_metrics_and_the_equal_risk_passive_reference (0.4s)
+  OK   test_portfolio_simulator::test_rebalancing_costs_scale_with_weight_changes_and_the_no_trade_band_reduces_them (0.5s)
+  OK   test_protocol_end_to_end::test_a_candidate_that_failed_any_criterion_is_never_promoted (2.4s)
+  OK   test_protocol_end_to_end::test_a_strong_effect_with_a_long_final_test_is_promoted_with_every_criterion_reported (0.0s)
+  OK   test_protocol_end_to_end::test_an_effect_that_disappears_before_the_final_test_is_not_promoted (1.0s)
+  OK   test_protocol_end_to_end::test_null_worlds_are_never_promoted_and_the_final_test_stays_closed_without_a_promising_candidate (4.3s)
+  OK   test_protocol_end_to_end::test_power_is_reported_and_decides_between_no_champion_and_insufficient_evidence (1.6s)
+  OK   test_protocol_end_to_end::test_the_champion_is_revalidated_on_the_same_final_test_and_kept_unless_beaten (1.3s)
+  OK   test_protocol_end_to_end::test_the_final_test_cannot_be_consulted_twice_by_the_same_protocol (1.7s)
+  OK   test_real_data::test_a_file_marked_synthetic_is_flagged_by_the_audit_even_when_imported_through_the_real_path (0.1s)
+  OK   test_real_data::test_audit_blocks_undocumented_or_too_short_data_and_states_the_detectable_effect (0.0s)
+  OK   test_real_data::test_each_format_parses_to_the_standard_schema_and_states_its_assumptions (0.1s)
+  OK   test_real_data::test_ingest_keeps_the_raw_file_under_its_hash_and_the_manifest_rebuilds_the_dataset (0.1s)
+  OK   test_real_data::test_point_in_time_availability_hides_bars_that_were_not_yet_published (0.0s)
+  OK   test_real_data::test_revised_series_expose_only_the_value_known_at_each_date (0.0s)
+  OK   test_real_data::test_survivorship_report_flags_missing_removed_assets_and_unrecorded_stops (0.0s)
+  OK   test_real_data::test_the_parser_reports_disorder_and_duplicates_instead_of_fixing_them_silently (0.0s)
+  OK   test_real_data::test_write_data_audit_produces_a_readable_report_and_a_machine_readable_file (0.1s)
+  OK   test_real_data::test_yahoo_adjustment_modes_never_double_adjust (0.0s)
+  OK   test_reports::test_montecarlo_report_is_built_from_the_recorded_worlds_with_exact_intervals (3.8s)
+  OK   test_reports::test_predictions_export_and_monitoring_report_cover_issued_resolved_pending_and_state (0.1s)
+  OK   test_reports::test_training_report_documents_windows_candidates_the_three_weight_systems_and_reproducibility (0.0s)
+  OK   test_reports::test_validation_report_says_when_the_final_test_was_not_opened (0.5s)
+  OK   test_reports::test_validation_report_states_status_criteria_costs_references_power_and_limits (0.0s)
+  OK   test_stats_reference::test_deflated_sharpe_variants_are_documented_compared_and_conservative (0.0s)
+  OK   test_stats_reference::test_effective_sample_size_and_minimum_detectable_effects (0.0s)
+  OK   test_stats_reference::test_exact_binomial_intervals_and_world_counts (0.0s)
+  OK   test_stats_reference::test_expected_max_sharpe_matches_monte_carlo_and_published_value (0.0s)
+  OK   test_stats_reference::test_expected_shortfall_is_the_mean_of_the_worst_tail (0.0s)
+  OK   test_stats_reference::test_pbo_flags_selection_that_does_not_generalise (0.4s)
+  OK   test_stats_reference::test_probabilistic_sharpe_is_calibrated_under_fat_tails_and_skew (1.5s)
+  OK   test_system::test_end_to_end_reference_draw (11.2s)
+  OK   test_system::test_ledger_detects_tampering_and_deletion (0.0s)
+  OK   test_system::test_paper_replay_matches_offline_signals (0.2s)
+  OK   test_system::test_portfolio_weights_and_grid_compounding (0.1s)
+  OK   test_system::test_registry_preregistration_and_trial_counting (0.0s)
+  OK   test_system::test_service_enforces_entitlements_and_returns_json (0.1s)
+  OK   test_validation_protocol::test_every_trial_is_logged_including_rejected_and_counted_for_the_deflated_sharpe (1.1s)
+  OK   test_validation_protocol::test_insufficient_data_raises_instead_of_forcing_a_split (0.0s)
+  OK   test_validation_protocol::test_locked_test_opens_once_and_a_changed_protocol_needs_a_new_future (0.0s)
+  OK   test_validation_protocol::test_missing_purge_and_future_ordering_are_detected (0.0s)
+  OK   test_validation_protocol::test_nested_tuning_sees_only_purged_training_rows (0.0s)
+  OK   test_validation_protocol::test_short_data_yields_insufficient_evidence_and_leaves_the_final_test_unopened (0.0s)
+  OK   test_validation_protocol::test_walk_forward_folds_are_chronological_purged_and_leak_free (0.0s)
+
+102 test(s) réussi(s), 0 échec(s)
