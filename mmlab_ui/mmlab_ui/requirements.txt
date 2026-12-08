@@ -1,0 +1,4 @@
+# Interface (dans le même Python 3.12 que le modèle) :
+PySide6>=6.6
+# Optionnel : stocke la clé API Mistral dans le coffre de Windows au lieu d'un fichier local
+keyring>=24

@@ -1,0 +1,56 @@
+{
+ "greetings": {
+  "morning": [
+   "Bonjour {name}.",
+   "Bon matin {name}.",
+   "Bonne matinée {name}."
+  ],
+  "afternoon": [
+   "Bon après-midi {name}.",
+   "Bonjour {name}.",
+   "Re-bonjour {name}."
+  ],
+  "evening": [
+   "Bonsoir {name}.",
+   "Bonne soirée {name}."
+  ],
+  "night": [
+   "Nuit blanche, {name} ?",
+   "Encore debout, {name} ?"
+  ]
+ },
+ "dates": {
+  "01-01": "Bonne année {name} !",
+  "05-01": "Bon 1er mai {name}.",
+  "07-14": "Bonne fête nationale, {name}.",
+  "12-25": "Joyeux Noël {name} !",
+  "12-31": "Dernier jour de l’année, {name}."
+ },
+ "lines": [
+  "Une probabilité honnête vaut mieux qu’une promesse",
+  "Les bougies d’hier sont prêtes à être lues",
+  "Le marché parle, on écoute",
+  "Aucun ordre réel ici : on observe et on apprend",
+  "Un modèle qui reconnaît ses limites est un bon modèle",
+  "Content de te revoir",
+  "On choisit le marché du jour",
+  "On regarde ce que la nuit a changé",
+  "Les chiffres seront toujours là demain",
+  "Prêt à interroger le marché"
+ ],
+ "weekday": [
+  "début de semaine, carnets d’ordres neufs",
+  "mardi : les chiffres du jour arrivent",
+  "mercredi, mi-parcours",
+  "jeudi, volumes en hausse",
+  "vendredi, dernière ligne droite",
+  "samedi : seule la crypto veille",
+  "dimanche calme pour les actions, pas pour la crypto"
+ ],
+ "season": {
+  "spring": "le printemps, saison des modèles qui refleurissent… s’ils passent la validation",
+  "summer": "il fait chaud : que les résultats gardent la tête froide",
+  "autumn": "l’automne s’installe, bon moment pour entraîner un modèle",
+  "winter": "il fait froid dehors, les chiffres t’attendent"
+ }
+}
