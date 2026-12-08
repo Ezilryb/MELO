@@ -1,0 +1,6 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.3
+joblib>=1.3          # sauvegarde des modèles entraînés
+matplotlib>=3.8   # facultatif : graphiques du rapport
